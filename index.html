@@ -138,4 +138,64 @@ b.onclick=()=>{if(location.hash){history.replaceState(null,'',location.pathname+
 addEventListener('hashchange',show);show();
 })();
 </script>
+<style>
+.up{display:block;width:100%;margin:10px 0 0;padding:10px;border-radius:99px;border:1px dashed #ffffff66;background:#ffffff12;color:#fff;font:600 .82rem inherit;font-family:inherit;cursor:pointer}
+.f{display:flex;gap:6px;margin-top:8px}.f button{border-radius:12px;border:1px solid #ffffff2e;background:#ffffff17;padding:9px 12px;font-size:.82rem}.f button:first-child{flex:1;text-align:left;overflow-wrap:anywhere}
+.panel{display:grid;gap:10px;margin-top:10px;padding:12px;border-radius:16px;border:1px solid #ffffff2e;background:#111729}.panel[hidden]{display:none}
+.panel label{display:grid;gap:4px;font-size:.82rem}.panel select,.panel input{width:100%;min-width:0;box-sizing:border-box;padding:9px;border-radius:10px;border:1px solid #ffffff44;background:#1b2340;color:#fff;font:inherit}
+.panel div{display:flex;gap:8px}.panel button{flex:1;padding:10px;border-radius:99px;border:1px solid #ffffff44;background:#ffffff1f;color:#fff;font:inherit;cursor:pointer}
+#view{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#090d1a;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+#view[hidden]{display:none}#view button{align-self:flex-end;margin:8px 12px;border-radius:99px;border:1px solid #ffffff44;background:#ffffff1f;padding:6px 14px}#view iframe{flex:1;border:0;background:#fff}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+(()=>{
+const R=document.querySelector('#review'),B=[...R.querySelectorAll('details')];
+const K=[['hinh su','lhs'],['hanh chinh','lhc','tthc'],['dan su','lds'],['vi mo','ktvm'],['lich su','lsnn'],['chinh tri','mac lenin','ktct']];
+const norm=s=>' '+s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ')+' ';
+const find=s=>{const t=norm(s),m=K.map((k,i)=>k.some(w=>t.includes(' '+w+' '))?i:-1).filter(i=>i>=0);return m.length===1?m[0]:-1};
+const name=i=>B[i].querySelector('summary').textContent;
+const open_=new Promise((ok,no)=>{const q=indexedDB.open('tkb-tailieu',1);q.onupgradeneeded=()=>q.result.createObjectStore('f',{keyPath:'id'});q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+const db=async(mode,fn)=>{const d=await open_;return new Promise((ok,no)=>{const t=d.transaction('f',mode),q=fn(t.objectStore('f'));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)})};
+const v=document.createElement('div');v.id='view';v.hidden=true;v.innerHTML='<button type="button">✕ Đóng</button><iframe sandbox="allow-scripts allow-same-origin allow-forms allow-modals"></iframe>';document.body.append(v);
+const fr=v.querySelector('iframe');v.querySelector('button').onclick=()=>{v.hidden=true;fr.srcdoc=''};
+const msg=document.createElement('p');msg.className='m';msg.setAttribute('role','status');
+const btn=(t,f)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;return b};
+const panel=document.createElement('div');panel.className='panel';panel.hidden=true;
+panel.innerHTML='<label>Môn học<select><option value="">— Chọn môn —</option></select></label><label>File HTML<input type="file" accept=".html,.htm" multiple></label><div><button type="button">💾 Lưu</button><button type="button">Hủy</button></div>';
+const sel=panel.querySelector('select'),inp=panel.querySelector('input'),[save,cancel]=panel.querySelectorAll('button');
+B.forEach((d,i)=>sel.add(new Option(name(i),i)));
+const open=i=>{if(!user){panel.hidden=true;msg.textContent='Hãy đăng nhập tài khoản và mật khẩu ở đầu trang để up file.';acc.scrollIntoView({block:'center'});const e=acc.querySelector('input');if(e)e.focus();return}inp.value='';sel.value=i<0?'':i;msg.textContent='';panel.hidden=false;(i<0?all:B[i].querySelector('.up')).after(panel);panel.scrollIntoView({block:'nearest'})};
+inp.onchange=()=>{const f=inp.files[0];if(f&&!sel.value){const j=find(f.name);if(j>=0)sel.value=j}};
+cancel.onclick=()=>{panel.hidden=true};
+save.onclick=async()=>{if(!user){panel.hidden=true;msg.textContent='Hãy đăng nhập trước.';return}if(!sel.value){msg.textContent='Hãy chọn môn.';return}if(!inp.files.length){msg.textContent='Hãy chọn file.';return}const j=+sel.value;save.disabled=true;try{for(const f of inp.files){const html=await f.text();if(f.size>5e6)throw new Error('big');await put({id:j+'|'+f.name,s:j,name:f.name,html})}await draw();B[j].open=true;panel.hidden=true;msg.textContent='Đã lưu vào '+name(j)}catch(e){msg.textContent=e.message==='big'?'File lớn hơn 5 MB, không lưu được.':'Không lưu được: '+(e.code||e.message)}save.disabled=false};
+let user=null,cloud=[],ref=null;
+const key=id=>encodeURIComponent(id).replace(/\./g,'%2E');
+const wait=p=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('mạng chậm, file sẽ lên khi có kết nối nếu bạn chưa đóng trang')),20000))]);
+const put=o=>user?wait(ref.child(key(o.id)).set(o)):db('readwrite',s=>s.put(o));
+const drop=id=>user?wait(ref.child(key(id)).remove()):db('readwrite',s=>s.delete(id));
+const all=btn('＋ Thêm file',()=>open(-1));all.className='up';R.prepend(all,msg);
+B.forEach((d,i)=>{const u=btn('＋ Thêm file cho môn này',()=>open(i));u.className='up';d.append(u)});
+async function draw(){const L=user?cloud:[];R.querySelectorAll('.f').forEach(e=>e.remove());for(const f of L){if(!B[f.s])continue;const r=document.createElement('div');r.className='f';r.append(btn('📄 '+f.name,()=>{fr.srcdoc=f.html;v.hidden=false}));const del=btn('🗑 Xóa',()=>{if(del.textContent==='Xóa?')drop(f.id).then(draw).catch(e=>msg.textContent='Không xóa được: '+(e.code||e.message));else del.textContent='Xóa?'});del.setAttribute('aria-label','Xóa '+f.name);r.append(del);B[f.s].append(r)}}
+draw().catch(()=>msg.textContent='Trình duyệt này không lưu được file.');
+
+const acc=document.createElement('div');acc.className='panel';R.prepend(acc);
+if(!window.firebase){acc.textContent='Không tải được Firebase (kiểm tra mạng). Chưa up hoặc xem file được.';return}
+firebase.initializeApp({apiKey:"AIzaSyDwXRnING1LJleZxAzPnoOoyrfgckiWlO4",authDomain:"hehhhh.firebaseapp.com",databaseURL:"https://hehhhh-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"hehhhh",appId:"1:377835002590:web:6d1117fa6a3fbf276a804f"});
+const auth=firebase.auth(),err=e=>msg.textContent='Đăng nhập lỗi: '+e.code;
+const form=()=>{acc.innerHTML='<label>Email<input type="email" autocomplete="username"></label><label>Mật khẩu<input type="password" autocomplete="current-password"></label><div><button type="button">Đăng nhập</button><button type="button">Google</button></div>';const[e,p]=acc.querySelectorAll('input'),[a,g]=acc.querySelectorAll('button');a.onclick=()=>auth.signInWithEmailAndPassword(e.value.trim(),p.value).catch(err);g.onclick=()=>auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(err)};
+auth.onAuthStateChanged(async u=>{
+if(ref)ref.off();user=u;cloud=[];panel.hidden=true;v.hidden=true;fr.srcdoc='';msg.textContent='';
+if(!u){ref=null;form();draw();return}
+const mine=ref=firebase.database().ref('tkb/'+u.uid);
+acc.innerHTML='';acc.append('☁️ Đang đồng bộ: '+(u.email||u.uid),btn('Đăng xuất',()=>auth.signOut()));
+try{const have=(await mine.get()).val()||{};
+for(const f of await db('readonly',s=>s.getAll())){if(!have[key(f.id)])await mine.child(key(f.id)).set(f);await db('readwrite',s=>s.delete(f.id))}}catch(e){msg.textContent='Chưa đồng bộ được: '+(e.code||e.message)}
+if(ref!==mine)return;
+mine.on('value',n=>{cloud=Object.values(n.val()||{});draw()},e=>msg.textContent='Không đọc được dữ liệu, kiểm tra Rules: '+e.code);
+});
+})();
+</script>
 </body></html>
