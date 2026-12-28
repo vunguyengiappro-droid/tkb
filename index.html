@@ -207,9 +207,7 @@ user=u;admin=false;tabs.hidden=true;panel.hidden=true;v.hidden=true;fr.srcdoc=''
 login.textContent=u?'Tài khoản':'Đăng nhập quản trị';
 if(!u){form();return}
 acc.innerHTML='';note.textContent='';acc.append('☁️ '+(u.email||u.uid),note,btn('Đăng xuất',()=>auth.signOut()));
-let id=null;try{id=(await root.ref('tkbAdmin').get()).val()}catch(e){}
-if(user!==u)return;
-if(id!==u.uid){note.textContent='Tài khoản này chưa có quyền quản trị. UID: '+u.uid;acc.hidden=false;return}
+if(u.uid!=='um3IRS0N12SkOxT5hXaH1koRnYB2'){note.textContent='Tài khoản này chưa có quyền quản trị. UID: '+u.uid;acc.hidden=false;return}
 admin=true;tabs.hidden=false;acc.hidden=true;tab(true);
 // chuyển đề đã up trước đây sang kho chung
 try{const old=root.ref('tkb/'+u.uid),have=(await old.get()).val()||{};
