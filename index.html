@@ -119,6 +119,12 @@ function tick(){
 }
 tick();setInterval(tick,1000);
 </script>
+<style>a#mode{display:inline-block;text-decoration:none;color:inherit;padding:8px 14px;border:1px solid #ffffff44}main[hidden],nav[hidden]{display:none!important}#p2 #review{display:block;margin-top:16px}</style>
+<main id="p2" hidden>
+<h1>Ôn thi</h1>
+<a id="mode" href="#">🗓️ Lịch</a>
+<section id="review"></section>
+</main>
 <script>
 (()=>{
 const D=[
@@ -128,14 +134,7 @@ const D=[
 ["📈 Kinh tế vĩ mô",["GDP, GNP, CPI và cách đo lường","Tăng trưởng kinh tế","Tổng cầu, tổng cung","Chính sách tài khóa","Tiền tệ và chính sách tiền tệ","Lạm phát, thất nghiệp, kinh tế mở và tỷ giá"]],
 ["🏺 Lịch sử nhà nước và pháp luật",["Nhà nước sơ khai Văn Lang, Âu Lạc","Thời Bắc thuộc","Lý, Trần, Hồ","Lê sơ và Quốc triều hình luật","Nguyễn và Hoàng Việt luật lệ","Thời Pháp thuộc; từ 1945 đến nay","Nhà nước, pháp luật thế giới (nếu đề cương môn có)"]],
 ["💡 Kinh tế chính trị Mác - Lênin",["Đối tượng, phương pháp, chức năng","Hàng hóa, thị trường, vai trò các chủ thể","Giá trị thặng dư và tích lũy tư bản","Cạnh tranh và độc quyền","Kinh tế thị trường định hướng XHCN và lợi ích kinh tế","Công nghiệp hóa, hiện đại hóa và hội nhập quốc tế"]]];
-const m=document.querySelector('main'),h1=m.querySelector('h1');
-const b=document.createElement('button');b.id='mode';b.type='button';h1.after(b);
-const r=document.createElement('section');r.id='review';
-r.innerHTML='<p class="m">Đề cương gợi ý theo nội dung phổ biến của môn. Hãy đối chiếu với đề cương giảng viên phát.</p>'+D.map(([t,l])=>`<details><summary>${t}</summary><ol>${l.map(x=>`<li>${x}</li>`).join('')}</ol></details>`).join('');
-m.append(r);
-const show=()=>{const on=location.hash==='#on-tap';document.body.classList.toggle('ontap',on);h1.textContent=on?'Đề cương ôn':'Thời khóa biểu';b.textContent=on?'🗓️ Lịch':'📚 Ôn thi';scrollTo(0,0)};
-b.onclick=()=>{if(location.hash){history.replaceState(null,'',location.pathname+location.search);show()}else location.hash='on-tap'};
-addEventListener('hashchange',show);show();
+document.querySelector('#review').innerHTML=D.map(([t])=>`<details><summary>${t}</summary></details>`).join('');
 })();
 </script>
 <style>
@@ -144,6 +143,7 @@ addEventListener('hashchange',show);show();
 .panel{display:grid;gap:10px;margin-top:10px;padding:12px;border-radius:16px;border:1px solid #ffffff2e;background:#111729}.panel[hidden]{display:none}
 .panel label{display:grid;gap:4px;font-size:.82rem}.panel select,.panel input{width:100%;min-width:0;box-sizing:border-box;padding:9px;border-radius:10px;border:1px solid #ffffff44;background:#1b2340;color:#fff;font:inherit}
 .panel div{display:flex;gap:8px}.panel button{flex:1;padding:10px;border-radius:99px;border:1px solid #ffffff44;background:#ffffff1f;color:#fff;font:inherit;cursor:pointer}
+#who{display:block;margin:0 0 0 auto;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff44;background:#ffffff1f;color:#fff;font-size:1.15rem;cursor:pointer}
 #view{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#090d1a;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
 #view[hidden]{display:none}#view button{align-self:flex-end;margin:8px 12px;border-radius:99px;border:1px solid #ffffff44;background:#ffffff1f;padding:6px 14px}#view iframe{flex:1;border:0;background:#fff}
 </style>
@@ -167,7 +167,7 @@ const panel=document.createElement('div');panel.className='panel';panel.hidden=t
 panel.innerHTML='<label>Môn học<select><option value="">— Chọn môn —</option></select></label><label>File HTML<input type="file" accept=".html,.htm" multiple></label><div><button type="button">💾 Lưu</button><button type="button">Hủy</button></div>';
 const sel=panel.querySelector('select'),inp=panel.querySelector('input'),[save,cancel]=panel.querySelectorAll('button');
 B.forEach((d,i)=>sel.add(new Option(name(i),i)));
-const open=i=>{if(!user){panel.hidden=true;msg.textContent='Hãy đăng nhập tài khoản và mật khẩu ở đầu trang để up file.';acc.scrollIntoView({block:'center'});const e=acc.querySelector('input');if(e)e.focus();return}inp.value='';sel.value=i<0?'':i;msg.textContent='';panel.hidden=false;(i<0?all:B[i].querySelector('.up')).after(panel);panel.scrollIntoView({block:'nearest'})};
+const open=i=>{if(!user){panel.hidden=true;msg.textContent='Hãy đăng nhập tài khoản và mật khẩu ở đầu trang để up file.';show(true);acc.scrollIntoView({block:'center'});const e=acc.querySelector('input');if(e)e.focus();return}inp.value='';sel.value=i<0?'':i;msg.textContent='';panel.hidden=false;all.after(panel);panel.scrollIntoView({block:'nearest'})};
 inp.onchange=()=>{const f=inp.files[0];if(f&&!sel.value){const j=find(f.name);if(j>=0)sel.value=j}};
 cancel.onclick=()=>{panel.hidden=true};
 save.onclick=async()=>{if(!user){panel.hidden=true;msg.textContent='Hãy đăng nhập trước.';return}if(!sel.value){msg.textContent='Hãy chọn môn.';return}if(!inp.files.length){msg.textContent='Hãy chọn file.';return}const j=+sel.value;save.disabled=true;try{for(const f of inp.files){const html=await f.text();if(f.size>5e6)throw new Error('big');await put({id:j+'|'+f.name,s:j,name:f.name,html})}await draw();B[j].open=true;panel.hidden=true;msg.textContent='Đã lưu vào '+name(j)}catch(e){msg.textContent=e.message==='big'?'File lớn hơn 5 MB, không lưu được.':'Không lưu được: '+(e.code||e.message)}save.disabled=false};
@@ -177,17 +177,19 @@ const wait=p=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('m
 const put=o=>user?wait(ref.child(key(o.id)).set(o)):db('readwrite',s=>s.put(o));
 const drop=id=>user?wait(ref.child(key(id)).remove()):db('readwrite',s=>s.delete(id));
 const all=btn('＋ Thêm file',()=>open(-1));all.className='up';R.prepend(all,msg);
-B.forEach((d,i)=>{const u=btn('＋ Thêm file cho môn này',()=>open(i));u.className='up';d.append(u)});
-async function draw(){const L=user?cloud:[];R.querySelectorAll('.f').forEach(e=>e.remove());for(const f of L){if(!B[f.s])continue;const r=document.createElement('div');r.className='f';r.append(btn('📄 '+f.name,()=>{fr.srcdoc=f.html;v.hidden=false}));const del=btn('🗑 Xóa',()=>{if(del.textContent==='Xóa?')drop(f.id).then(draw).catch(e=>msg.textContent='Không xóa được: '+(e.code||e.message));else del.textContent='Xóa?'});del.setAttribute('aria-label','Xóa '+f.name);r.append(del);B[f.s].append(r)}}
+async function draw(){const L=user?cloud:[];R.querySelectorAll('.f').forEach(e=>e.remove());for(const f of L){if(!B[f.s])continue;const r=document.createElement('div');r.className='f';r.append(btn('📄 '+f.name,()=>{fr.srcdoc=f.html;v.hidden=false}));const del=btn('🗑 Xóa',()=>{if(del.textContent==='Xóa?')drop(f.id).then(draw).catch(e=>msg.textContent='Không xóa được: '+(e.code||e.message));else del.textContent='Xóa?'});del.setAttribute('aria-label','Xóa '+f.name);r.append(del);B[f.s].append(r);B[f.s].open=true}}
 draw().catch(()=>msg.textContent='Trình duyệt này không lưu được file.');
 
-const acc=document.createElement('div');acc.className='panel';R.prepend(acc);
+const acc=document.createElement('div');acc.className='panel';acc.id='acc';acc.hidden=true;
+const who=btn('👤',()=>show(acc.hidden));who.id='who';who.setAttribute('aria-label','Đăng nhập');who.setAttribute('aria-controls','acc');
+const show=on=>{acc.hidden=!on;who.setAttribute('aria-expanded',on)};show(false);R.prepend(who,acc);
 if(!window.firebase){acc.textContent='Không tải được Firebase (kiểm tra mạng). Chưa up hoặc xem file được.';return}
 firebase.initializeApp({apiKey:"AIzaSyDwXRnING1LJleZxAzPnoOoyrfgckiWlO4",authDomain:"hehhhh.firebaseapp.com",databaseURL:"https://hehhhh-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"hehhhh",appId:"1:377835002590:web:6d1117fa6a3fbf276a804f"});
 const auth=firebase.auth(),err=e=>msg.textContent='Đăng nhập lỗi: '+e.code;
 const form=()=>{acc.innerHTML='<label>Email<input type="email" autocomplete="username"></label><label>Mật khẩu<input type="password" autocomplete="current-password"></label><div><button type="button">Đăng nhập</button><button type="button">Google</button></div>';const[e,p]=acc.querySelectorAll('input'),[a,g]=acc.querySelectorAll('button');a.onclick=()=>auth.signInWithEmailAndPassword(e.value.trim(),p.value).catch(err);g.onclick=()=>auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(err)};
 auth.onAuthStateChanged(async u=>{
 if(ref)ref.off();user=u;cloud=[];panel.hidden=true;v.hidden=true;fr.srcdoc='';msg.textContent='';
+who.textContent=u?'☁️':'👤';who.setAttribute('aria-label',u?'Tài khoản':'Đăng nhập');show(false);
 if(!u){ref=null;form();draw();return}
 const mine=ref=firebase.database().ref('tkb/'+u.uid);
 acc.innerHTML='';acc.append('☁️ Đang đồng bộ: '+(u.email||u.uid),btn('Đăng xuất',()=>auth.signOut()));
@@ -196,6 +198,14 @@ for(const f of await db('readonly',s=>s.getAll())){if(!have[key(f.id)])await min
 if(ref!==mine)return;
 mine.on('value',n=>{cloud=Object.values(n.val()||{});draw()},e=>msg.textContent='Không đọc được dữ liệu, kiểm tra Rules: '+e.code);
 });
+})();
+</script>
+<script>
+(()=>{
+const p1=document.querySelector('main:not(#p2)'),p2=document.getElementById('p2'),nav=document.getElementById('tabs');
+p1.querySelector('h1').insertAdjacentHTML('afterend','<a id="mode" href="#on-tap">📚 Ôn thi</a>');
+const show=()=>{const on=location.hash==='#on-tap';p1.hidden=nav.hidden=on;p2.hidden=!on;document.title=on?'Ôn thi':'Thời khóa biểu';if(!on){document.getElementById('view').hidden=true}scrollTo(0,0)};
+addEventListener('hashchange',show);show();
 })();
 </script>
 </body></html>
