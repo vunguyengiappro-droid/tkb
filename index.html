@@ -170,7 +170,7 @@ B.forEach((d,i)=>sel.add(new Option(name(i),i)));
 const open=i=>{if(!admin)return;inp.value='';sel.value=i<0?'':i;msg.textContent='';panel.hidden=false;all.after(panel);panel.scrollIntoView({block:'nearest'})};
 inp.onchange=()=>{const f=inp.files[0];if(f&&!sel.value){const j=find(f.name);if(j>=0)sel.value=j}};
 cancel.onclick=()=>{panel.hidden=true};
-save.onclick=async()=>{if(!admin)return;if(!sel.value){msg.textContent='Hãy chọn môn.';return}if(!inp.files.length){msg.textContent='Hãy chọn file.';return}const j=+sel.value;save.disabled=true;try{for(const f of inp.files){const html=await f.text();if(f.size>5e6)throw new Error('big');await put({id:j+'|'+f.name,s:j,name:f.name,html})}await draw();panel.hidden=true;msg.textContent='Đã lưu vào '+name(j)}catch(e){msg.textContent=e.message==='big'?'File lớn hơn 5 MB, không lưu được.':'Không lưu được: '+(e.code||e.message)}save.disabled=false};
+save.onclick=async()=>{if(!admin)return;if(!sel.value){msg.textContent='Hãy chọn môn.';return}if(!inp.files.length){msg.textContent='Hãy chọn file.';return}const j=+sel.value;save.disabled=true;try{for(const f of inp.files){const html=await f.text();if(f.size>5e6)throw new Error('big');await put({id:j+'|'+f.name,s:j,name:f.name,html})}await draw();inp.value='';sel.value='';msg.textContent='Đã lưu vào '+name(j)}catch(e){msg.textContent=e.message==='big'?'File lớn hơn 5 MB, không lưu được.':'Không lưu được: '+(e.code||e.message)}save.disabled=false};
 let user=null,admin=false,cloud=[],ref=null,loaded=false;
 const key=id=>encodeURIComponent(id).replace(/\./g,'%2E');
 const wait=p=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('mạng chậm, file sẽ lên khi có kết nối nếu bạn chưa đóng trang')),20000))]);
@@ -187,7 +187,7 @@ async function draw(){files.replaceChildren();B.forEach((_,i)=>{const L=mine_(i)
 draw().catch(()=>msg.textContent='Trình duyệt này không lưu được file.');
 
 const acc=document.createElement('div');acc.className='panel';acc.id='acc';
-upp.append(all,msg,files);
+cancel.remove();upp.append(panel,msg,files);
 const menu=document.createElement('div');menu.id='menu';menu.hidden=true;
 const gear=btn('⚙️',()=>{menu.hidden=!menu.hidden;gear.setAttribute('aria-expanded',!menu.hidden)});gear.id='gear';gear.setAttribute('aria-label','Menu quản trị');gear.setAttribute('aria-expanded',false);
 menu.append(acc,upp);R.replaceChildren(de);document.body.append(gear,menu);
@@ -207,7 +207,7 @@ user=u;admin=false;upp.hidden=true;panel.hidden=true;v.hidden=true;fr.srcdoc='';
 if(!u){form();return}
 acc.innerHTML='';note.textContent='';acc.append('☁️ '+(u.email||u.uid),note,btn('Đăng xuất',()=>auth.signOut()));
 if(u.uid!=='um3IRS0N12SkOxT5hXaH1koRnYB2'){note.textContent='Tài khoản này chưa có quyền quản trị. UID: '+u.uid;acc.hidden=false;return}
-admin=true;upp.hidden=false;
+admin=true;upp.hidden=false;panel.hidden=false;
 // chuyển đề đã up trước đây sang kho chung
 try{const old=root.ref('tkb/'+u.uid),have=(await old.get()).val()||{};
 for(const [k,f] of Object.entries(have)){await put(f);await old.child(k).remove()}
