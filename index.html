@@ -444,4 +444,87 @@ html body #board .mon{margin-bottom:8px!important}
 html body nav button{background:transparent!important;border:0!important;color:#2b2620!important;border-radius:8px!important}
 html body nav button[aria-pressed=true]{background:#2b2620!important;color:#fbf7ee!important}
 </style>
+<style id="xemde">
+body:has(#view:not([hidden])) :is(main,nav,#gear,#menu){visibility:hidden}
+html body #view{background:transparent!important;padding:env(safe-area-inset-top,0px) 0 0!important}
+html body #view iframe{width:100%;background:transparent!important;color-scheme:light}
+html body #vbar{position:absolute;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);padding:0;align-items:flex-end;pointer-events:none}
+html body #vbar *{pointer-events:auto}
+html body #view #vbar>button{margin:0 0 0 auto!important;background:#ffffffb8!important;color:#3a2618!important;border:2px solid #fff!important;box-shadow:0 6px 18px #0006!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+</style>
+<style id="kinh">
+html body .c,html body .mon,html body .mon:nth-of-type(even),html body .hero,html body nav,html body nav button,html body .time,html body main>h1,html body #now b,html body main:not(#p2)>h1~p.m:first-of-type,html body main a#mode,html body #gear{-webkit-backdrop-filter:blur(12px) saturate(180%)!important;backdrop-filter:blur(12px) saturate(180%)!important;border:2px solid #ffffffd9!important}
+html body .c,html body .mon{background:linear-gradient(160deg,#ffffffc7,#fffaec8c)!important;box-shadow:inset 0 2px 3px #fff,0 6px 0 #c58e5999,0 14px 24px #0004!important;border-radius:26px!important}
+html body .row:nth-child(odd) .c,html body .mon:nth-of-type(odd){background:linear-gradient(160deg,#ffe9f1d1,#ffc2d499)!important}
+html body .row:nth-child(even) .c,html body .mon:nth-of-type(even){background:linear-gradient(160deg,#e6f3ffd1,#b4d8ff99)!important}
+html body .c.on{border-color:#ffd54a!important;box-shadow:0 0 0 3px #ffd54a,0 0 22px #ffd54a!important}
+html body .hero{background:linear-gradient(160deg,#5b9a7299,#2f5b3eb3)!important;box-shadow:inset 0 2px 3px #ffffff99,0 8px 0 #1d3b2899!important;border-radius:30px!important}
+html body .time,html body main>h1,html body #now b,html body main:not(#p2)>h1~p.m:first-of-type{background:linear-gradient(160deg,#ffffffd9,#fff0c999)!important}
+html body .ic{border-radius:50%!important;border:2px solid #fff}
+html body nav{background:#ffffff4d!important;border-radius:30px!important;box-shadow:0 10px 24px #0005!important}
+html body nav button{background:#ffffffb3!important;color:#3a2618!important;box-shadow:0 4px 0 #0003!important;border-radius:20px!important}
+html body nav button[aria-pressed=true],html body main a#mode,html body #gear{background:linear-gradient(#fff3b0,#ffcc4de6)!important;color:#3a2618!important;box-shadow:inset 0 2px 2px #fff,0 4px 0 #c99a2e,0 0 16px #ffd54a99!important}
+html body .c b::after{content:" ✨"}
+</style>
+<style id="cute">
+html body nav button,html body main a#mode,html body .mon,html body #gear,html body #view #vbar>button{border:2.5px solid #5a3418!important;transition:transform .15s}
+html body nav{margin-bottom:2px;overflow:visible}
+html body nav button{position:relative;padding:12px 0 8px}
+html body nav button::after{display:block;font-size:.85rem;line-height:1.2}
+html body nav button:nth-child(1)::after{content:"🐰"}
+html body nav button:nth-child(2)::after{content:"🐻"}
+html body nav button:nth-child(3)::after{content:"🐱"}
+html body nav button:nth-child(4)::after{content:"🐥"}
+html body nav button:nth-child(5)::after{content:"🐼"}
+html body nav button[aria-pressed=true]{transform:translateY(-6px)}
+html body main a#mode{position:relative!important;overflow:visible;margin-top:18px!important;border-radius:30px!important}
+html body main a#mode::before{content:"";position:absolute;left:14px;right:14px;top:-13px;height:13px;background:linear-gradient(135deg,transparent 50%,#ffcc4d 0) left/14px 13px no-repeat,linear-gradient(225deg,transparent 50%,#ffcc4d 0) right/14px 13px no-repeat}
+html body main a#mode::after{content:" 🐾"}
+html body .mon{position:relative;overflow:visible}
+html body .mon::before{content:"🎀";position:absolute;left:-6px;top:-12px;font-size:1.4rem;rotate:-20deg}
+html body #gear{animation:lac 2.4s ease-in-out infinite}
+html body nav button:active,html body main a#mode:active,html body .mon:active{transform:scale(.92)!important}
+@keyframes lac{0%,70%,100%{rotate:0deg}80%{rotate:18deg}90%{rotate:-18deg}}
+@media(prefers-reduced-motion:reduce){html body #gear{animation:none}}
+</style>
+<style id="noi">
+html body nav button:nth-child(1){background-color:#8a7a68!important;background-image:linear-gradient(180deg,#ffffff66 0,#d98ba0 45%,#d98ba0 100%)!important;color:#2b1608!important;border:2px solid #e8dcc8!important;outline:2.5px solid #3a2010;box-shadow:0 7px 0 #c2436c,0 9px 0 2px #3a2010,0 18px 22px #000a!important;font-weight:800!important}
+html body .mon.mon:nth-of-type(5n+1){background-color:#8a7a68!important;background-image:linear-gradient(180deg,#ffffff66 0,#d98ba0 45%,#d98ba0 100%)!important;color:#2b1608!important;border:2px solid #e8dcc8!important;outline:2.5px solid #3a2010;box-shadow:0 7px 0 #c2436c,0 9px 0 2px #3a2010,0 18px 22px #000a!important;font-weight:800!important}
+html body nav button:nth-child(2){background-color:#8a7a68!important;background-image:linear-gradient(180deg,#ffffff66 0,#7fa9cf 45%,#7fa9cf 100%)!important;color:#2b1608!important;border:2px solid #e8dcc8!important;outline:2.5px solid #3a2010;box-shadow:0 7px 0 #2a6fb5,0 9px 0 2px #3a2010,0 18px 22px #000a!important;font-weight:800!important}
+html body .mon.mon:nth-of-type(5n+2){background-color:#8a7a68!important;background-image:linear-gradient(180deg,#ffffff66 0,#7fa9cf 45%,#7fa9cf 100%)!important;color:#2b1608!important;border:2px solid #e8dcc8!important;outline:2.5px solid #3a2010;box-shadow:0 7px 0 #2a6fb5,0 9px 0 2px #3a2010,0 18px 22px #000a!important;font-weight:800!important}
+html body nav button:nth-child(3){background-color:#8a7a68!important;background-image:linear-gradient(180deg,#ffffff66 0,#8fba7c 45%,#8fba7c 100%)!important;color:#2b1608!important;border:2px solid #e8dcc8!important;outline:2.5px solid #3a2010;box-shadow:0 7px 0 #4a8f2e,0 9px 0 2px #3a2010,0 18px 22px #000a!important;font-weight:800!important}
+html body .mon.mon:nth-of-type(5n+3){background-color:#8a7a68!important;background-image:linear-gradient(180deg,#ffffff66 0,#8fba7c 45%,#8fba7c 100%)!important;color:#2b1608!important;border:2px solid #e8dcc8!important;outline:2.5px solid #3a2010;box-shadow:0 7px 0 #4a8f2e,0 9px 0 2px #3a2010,0 18px 22px #000a!important;font-weight:800!important}
+html body nav button:nth-child(4){background-color:#8a7a68!important;background-image:linear-gradient(180deg,#ffffff66 0,#d6ad4e 45%,#d6ad4e 100%)!important;color:#2b1608!important;border:2px solid #e8dcc8!important;outline:2.5px solid #3a2010;box-shadow:0 7px 0 #b87d00,0 9px 0 2px #3a2010,0 18px 22px #000a!important;font-weight:800!important}
+html body .mon.mon:nth-of-type(5n+4){background-color:#8a7a68!important;background-image:linear-gradient(180deg,#ffffff66 0,#d6ad4e 45%,#d6ad4e 100%)!important;color:#2b1608!important;border:2px solid #e8dcc8!important;outline:2.5px solid #3a2010;box-shadow:0 7px 0 #b87d00,0 9px 0 2px #3a2010,0 18px 22px #000a!important;font-weight:800!important}
+html body nav button:nth-child(5){background-color:#8a7a68!important;background-image:linear-gradient(180deg,#ffffff66 0,#ab94cc 45%,#ab94cc 100%)!important;color:#2b1608!important;border:2px solid #e8dcc8!important;outline:2.5px solid #3a2010;box-shadow:0 7px 0 #7a4ab8,0 9px 0 2px #3a2010,0 18px 22px #000a!important;font-weight:800!important}
+html body .mon.mon:nth-of-type(5n+5){background-color:#8a7a68!important;background-image:linear-gradient(180deg,#ffffff66 0,#ab94cc 45%,#ab94cc 100%)!important;color:#2b1608!important;border:2px solid #e8dcc8!important;outline:2.5px solid #3a2010;box-shadow:0 7px 0 #7a4ab8,0 9px 0 2px #3a2010,0 18px 22px #000a!important;font-weight:800!important}
+html body main a#mode{background-color:#8a7a68!important;background-image:linear-gradient(180deg,#ffffff66 0,#d6ad4e 45%,#d6ad4e 100%)!important;color:#2b1608!important;border:2px solid #e8dcc8!important;outline:2.5px solid #3a2010;box-shadow:0 7px 0 #b87d00,0 9px 0 2px #3a2010,0 18px 22px #000a!important;font-weight:800!important}
+html body #gear{background-color:#8a7a68!important;background-image:linear-gradient(180deg,#ffffff66 0,#d6ad4e 45%,#d6ad4e 100%)!important;color:#2b1608!important;border:2px solid #e8dcc8!important;outline:2.5px solid #3a2010;box-shadow:0 7px 0 #b87d00,0 9px 0 2px #3a2010,0 18px 22px #000a!important;font-weight:800!important}
+html body #view #vbar>button{background-color:#8a7a68!important;background-image:linear-gradient(180deg,#ffffff66 0,#d98ba0 45%,#d98ba0 100%)!important;color:#2b1608!important;border:2px solid #e8dcc8!important;outline:2.5px solid #3a2010;box-shadow:0 7px 0 #c2436c,0 9px 0 2px #3a2010,0 18px 22px #000a!important;font-weight:800!important}
+html body nav{background:#3a2010cc!important;padding:10px 8px 18px}
+html body nav button{margin:0 1px}
+html body .mon.mon{margin-bottom:24px}
+html body nav button[aria-pressed=true]{transform:translateY(-10px);outline-color:#d6ad4e;box-shadow:0 7px 0 #3a2010,0 0 20px 6px #d6ad4e!important}
+html body nav button:active,html body main a#mode:active,html body .mon.mon:active{transform:translateY(7px)!important;box-shadow:0 1px 0 #3a2010!important}
+html body .c,html body .mon.mon,html body .time,html body main>h1,html body #now b,html body main:not(#p2)>h1~p.m:first-of-type{filter:brightness(.9)}
+html body .c.on{box-shadow:0 0 0 2px #d6ad4e!important}
+</style>
+<style id="to">
+html body #now{font-size:1.05rem!important;font-weight:700;color:#1d1209!important;text-shadow:none!important}
+html body .hero #now b{display:block!important;width:100%;box-sizing:border-box;margin:10px 0!important;padding:16px 18px!important;border-radius:22px!important;font-size:1.35rem!important;line-height:1.5!important;text-align:center}
+html body .hero #now b::before{content:"📚 "}
+html body .hero{padding:22px 18px!important}
+html body #now .bar{height:10px}
+</style>
+<style id="gon">
+html body main:not(#p2){padding-top:8px!important;padding-bottom:200px!important}
+html body .hero{padding:10px 14px!important;margin:8px 0 12px!important;border-radius:22px!important}
+html body .hero #date{font-size:.8rem;margin:0}
+html body .hero #clock{font-size:1.9rem!important;line-height:1.2}
+html body .hero #now{margin-top:4px!important;padding-top:4px!important;font-size:.85rem!important;line-height:1.35}
+html body .hero #now b{margin:4px 0!important;padding:6px 10px!important;font-size:1rem!important;line-height:1.35!important;border-radius:14px!important}
+html body #now .bar{height:6px;margin-top:4px}
+html body .hero::after,html body .hero::before{display:none}
+html body .row{margin-bottom:8px}
+</style>
 </body></html>
